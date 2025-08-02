@@ -218,6 +218,8 @@ class EagleVerifyInput:
 
     @classmethod
     def create_idle_input(cls, topk: int, spec_steps: int, num_verify_tokens: int):
+        # 在大多数现代推理框架中，即使没有实际请求，pipeline（推理流水线）也仍然会继续流转下去，
+        # 中间传递的数据是一些代表为空的数据, 这就是 idle 状态设计的核心目的之一
         return cls(
             draft_token=torch.empty((0,), dtype=torch.long, device="cuda"),
             custom_mask=torch.full((0,), True, dtype=torch.bool, device="cuda"),

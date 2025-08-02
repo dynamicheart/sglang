@@ -820,6 +820,7 @@ class Req:
 bid = 0
 
 
+# 输入的batch的信息
 @dataclasses.dataclass
 class ScheduleBatch(ScheduleBatchDisaggregationDecodeMixin):
     """Store all information of a batch on the scheduler."""
